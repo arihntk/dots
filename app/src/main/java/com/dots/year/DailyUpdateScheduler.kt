@@ -20,14 +20,14 @@ object DailyUpdateScheduler {
     private const val JOB_PERIOD_MS = 2L * 60L * 60L * 1000L // 2-hour drift safeguard
 
     fun ensureScheduled(context: Context) {
-        scheduleNextMidnightAlarm(context)
-        schedulePeriodicCheckJob(context)
+        runCatching { scheduleNextMidnightAlarm(context) }
+        runCatching { schedulePeriodicCheckJob(context) }
     }
 
     fun canScheduleExact(context: Context): Boolean {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return true
-        val am = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-        return am.canScheduleExactAlarms()
+        val am = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return false
+        return runCatching { am.canScheduleExactAlarms() }.getOrDefault(false)
     }
 
     fun nextMidnightMillis(): Long {
@@ -42,7 +42,7 @@ object DailyUpdateScheduler {
     }
 
     private fun scheduleNextMidnightAlarm(context: Context) {
-        val am = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        val am = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
         val intent = Intent(context, DailyUpdateReceiver::class.java).apply {
             action = ACTION_DAILY_UPDATE
         }
@@ -65,7 +65,7 @@ object DailyUpdateScheduler {
     }
 
     private fun schedulePeriodicCheckJob(context: Context) {
-        val js = context.getSystemService(Context.JOB_SCHEDULER_SERVICE) as JobScheduler
+        val js = context.getSystemService(Context.JOB_SCHEDULER_SERVICE) as? JobScheduler ?: return
         if (js.getPendingJob(JOB_ID) != null) return
         val component = ComponentName(context, DailyCheckJobService::class.java)
         val job = JobInfo.Builder(JOB_ID, component)
