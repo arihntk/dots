@@ -1,47 +1,24 @@
 <div align="center">
 
-<img src="docs/assets/icon.png" width="88" height="88" alt="Dots app icon" />
+<img src="docs/assets/icon.png" width="88" height="88" alt="Dots icon" />
 
 # Dots
 
-**Ultra-minimalist year countdown for Android.**
-Pure `#FFFFFF` background. Pure `#000000` dots. Updates every day.
+A year countdown for Android. One dot for every day, black on white.
 
-[![Download APK](https://img.shields.io/badge/Download-Dots--v1.0.0.apk-000000?style=flat-square)](https://github.com/arihntk/dots/raw/main/releases/Dots-v1.0.0.apk)
-[![Android](https://img.shields.io/badge/Android-8.0%2B%20(API%2026%E2%80%9335)-ffffff?style=flat-square&labelColor=000000)](https://github.com/arihntk/dots)
-[![Kotlin](https://img.shields.io/badge/Kotlin-zero%20bloat-ffffff?style=flat-square&labelColor=000000)](https://github.com/arihntk/dots)
-[![Release Size](https://img.shields.io/badge/R8%20Release-54%20KB-ffffff?style=flat-square&labelColor=000000)](https://github.com/arihntk/dots/releases/tag/v1.0.0)
-[![License](https://img.shields.io/badge/License-MIT-ffffff?style=flat-square&labelColor=000000)](LICENSE)
-
-<br />
-
-<img src="docs/assets/hero.png" width="100%" alt="Dots showcase showing App View, Lock Screen wallpaper, and Home Screen widgets" />
+[Download the APK](https://github.com/arihntk/dots/raw/main/releases/Dots-v1.0.0.apk)
 
 </div>
 
----
+<img src="docs/assets/hero.png" width="100%" alt="The app, the lock screen wallpaper and the home screen widgets" />
 
-## Download
+The grid is the whole year. Days already gone are hollow rings, days still to come are solid, and today sits between them. After midnight one dot changes and the count moves down by one.
 
-Grab the ready-to-install APK directly from **[this link](https://github.com/arihntk/dots/raw/main/releases/Dots-v1.0.0.apk)** or the **[v1.0.0 release page](https://github.com/arihntk/dots/releases/tag/v1.0.0)**:
+<img src="docs/assets/demo.gif" width="320" alt="A year of dots, one day at a time" />
 
-- **[`Dots-v1.0.0.apk`](https://github.com/arihntk/dots/raw/main/releases/Dots-v1.0.0.apk)** (~902 KB, v2-signed debug build ready to sideload on Android 8.0–15/16)
+## Install
 
-To install on your phone: download the APK, open it, and allow installation from your browser/file manager if prompted.
-
-> Want the ultra-tiny **54 KB** R8-minified release build? Build and sign `assembleRelease` locally from source (see [Build from Source](#build-from-source)).
-
----
-
-## Year Timelapse
-
-<div align="center">
-  <img src="docs/assets/demo.gif" width="320" alt="Animated timelapse of Dots ticking through all 365 days of 2027" />
-</div>
-
-Every midnight, one solid black dot becomes a quiet hollow ring — counting down the remaining days of the year. Automatically adapts to **366 dots** on leap years.
-
----
+Download [Dots-v1.0.0.apk](https://github.com/arihntk/dots/raw/main/releases/Dots-v1.0.0.apk) and open it on the phone. Android asks for permission to install from your browser or file manager the first time. The APK is signed with a local key rather than through Play, so the system warns you before installing. Android 8.0 and up.
 
 ## Customization Modes
 
