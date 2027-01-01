@@ -6,7 +6,7 @@
 
 A year countdown for Android. One dot for every day, black on white.
 
-[Download the APK](https://github.com/arihntk/dots/raw/main/releases/Dots-v1.0.0.apk)
+[Download the APK](https://github.com/arihntk/dots/raw/main/releases/Dots-v1.0.1.apk)
 
 </div>
 
@@ -18,7 +18,7 @@ The grid is the whole year. Days already gone are hollow rings, days still to co
 
 ## Install
 
-Download [Dots-v1.0.0.apk](https://github.com/arihntk/dots/raw/main/releases/Dots-v1.0.0.apk) and open it on the phone. Android asks for permission to install from your browser or file manager the first time, since the APK does not come from Play. Android 8.0 and up.
+Download [Dots-v1.0.1.apk](https://github.com/arihntk/dots/raw/main/releases/Dots-v1.0.1.apk) and open it on the phone. Android asks for permission to install from your browser or file manager the first time, since the APK does not come from Play. Android 8.0 and up.
 
 ## The screen
 
