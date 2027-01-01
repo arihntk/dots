@@ -20,52 +20,31 @@ The grid is the whole year. Days already gone are hollow rings, days still to co
 
 Download [Dots-v1.0.0.apk](https://github.com/arihntk/dots/raw/main/releases/Dots-v1.0.0.apk) and open it on the phone. Android asks for permission to install from your browser or file manager the first time. The APK is signed with a local key rather than through Play, so the system warns you before installing. Android 8.0 and up.
 
-## Customization Modes
+## The screen
 
-<img src="docs/assets/modes.png" width="100%" alt="Customization modes: Grid Days Left, Grid Days Passed, Months 3x4, and Dots Only with diamond mark" />
+Under the grid, the count. Tap it to cycle between days left, the percentage, weeks left and no caption at all.
 
-- **Fill direction**: `Days left` (solid black dots remaining, hollow rings for passed days) or `Days passed` (solid black dots filling the year).
-- **Layouts**: `Grid` (balanced aspect-aware monolith) or `Months` (12 sequential month blocks on portrait/square, 12 crisp horizontal rows when wide).
-- **Captions**: Tap the counter to cycle `364 days left · 2027` → `1/365 · 0.0%` → `52w 0d left · Q1` → **pure dots only**.
-- **Dot weight**: Fine-to-bold hairline slider.
-- **Quiet interactions**: Tap or scrub across any dot to whisper its exact date, day number, and remaining count with clock-tick haptics. Long-press any dot to place a single hollow **diamond target mark**.
+Tap a dot to read its date, or drag across the grid to scrub through them. Long press a dot to put a diamond mark on it, and the caption starts counting down to that date.
 
----
+Customize sets four things: what the solid dots mean (days left or days passed), the layout (one grid, or twelve month blocks), the caption (count, percentage, weeks or none), and dot weight, from thin to bold.
 
-## Home Screen & Lock Screen Widgets
+<img src="docs/assets/modes.png" width="100%" alt="Grid with days left, grid with days passed, month blocks, and dots with a diamond mark" />
 
-<img src="docs/assets/widgets.png" width="100%" alt="Resizable home screen widgets: Wide 4x2 Months layout, Standard 4x3 Dot Matrix, and Compact 2x2 Count" />
+## Widgets
 
-- **Dots Grid** (`4×3` default, freely resizable): High-DPI Canvas bitmap that dynamically chooses the optimal grid/month geometry for its aspect ratio, with optional count caption and hairline border.
-- **Dots Count** (`2×2` default, resizable): Large tabular count paired with a 12-month miniature dot strip.
-- One-tap pinning right inside **Widget** in the app (via `AppWidgetManager.requestPinAppWidget`).
-- Both widgets declare `widgetCategory="home_screen|keyguard"`, so they appear on lock screens on launchers/devices that support keyguard widgets.
+Both are added from the Widget button in the app. Dots Grid is 4x3 by default and redraws the year at whatever shape you resize it to. Dots Count is 2x2, with the number large and a strip of twelve dots for the months. Each takes an optional caption and hairline border, and both are declared for the keyguard, so they show on lock screens where the launcher supports that.
 
----
+<img src="docs/assets/widgets.png" width="100%" alt="Wide month layout, standard dot matrix and the compact count widget" />
 
-## Lock Screen Options
+## Lock screen
 
-Standard Android does not expose arbitrary third-party lock screen widgets across all OEMs, so Dots provides every native path cleanly:
+Android has no standard lock screen widget, so there are three routes. Set lock screen only writes a white wallpaper with the dots to the lock screen and leaves the home screen wallpaper alone; a slider moves the dots down to clear your clock, and the grid behind the sheet shows where the clock will sit while you drag. Set lock and home screen puts the same image on both. Live wallpaper draws to the wallpaper surface instead of a bitmap, and redraws on date, time and timezone changes and when the screen comes on.
 
-1. **Lock Screen Only (`FLAG_LOCK`)** — Sets a pure `#FFFFFF` high-DPI wallpaper strictly on your lock screen (leaves your home screen wallpaper untouched). Includes a **Clock clearance** slider with a live wireframe clock guide so dots sit cleanly below your Android clock, plus a **Show count** toggle.
-2. **Lock & Home Screen** — Applies matching wallpapers to both screens.
-3. **Live Wallpaper (`WallpaperService`)** — Zero-bitmap real-time renderer that refreshes automatically on date/time/timezone changes and screen wake.
+Once set, the wallpaper is redrawn each day while auto update is on.
 
----
+## Keeping up with the date
 
-## How Daily Auto-Update Works
-
-Dots stays accurate across reboots, Doze mode, and timezones without background bloat or network access:
-
-| Mechanism | Role |
-|---|---|
-| `AlarmManager` | Schedules the next update at local midnight (`00:00:05`). Uses `setExactAndAllowWhileIdle` when permitted on Android 12+, falling back seamlessly to `setAndAllowWhileIdle`. |
-| `DailyUpdateReceiver` | Manifest-registered receiver for `ACTION_DAILY_UPDATE`, `BOOT_COMPLETED`, `DATE_CHANGED`, `TIME_SET`, `TIMEZONE_CHANGED`, and `MY_PACKAGE_REPLACED` using `goAsync()`. |
-| `DailyCheckJobService` | Persisted 2-hour `JobScheduler` safeguard that detects any date drift and refreshes stale widgets or wallpapers. |
-| `DotsWallpaperService` | Runtime receiver inside the live wallpaper engine refreshing on date/time/timezone changes and `ACTION_SCREEN_ON`. |
-| `MainActivity.onResume` | Instantly syncs if midnight passed while the app was suspended. |
-
----
+An alarm fires at 00:00:05 for the next day, exactly where the system allows it and inexactly where it does not. Boot, a date change, a time or timezone change and an app update all trigger the same refresh, and a two hour job catches drift as a backup. If midnight passes while the app is open, it syncs on resume.
 
 ## Architecture
 
