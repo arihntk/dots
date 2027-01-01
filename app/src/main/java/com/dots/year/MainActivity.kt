@@ -47,8 +47,8 @@ class MainActivity : Activity(), DotsView.Listener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setupWhiteSystemBars()
         buildUi()
+        setupWhiteSystemBars()
         DailyUpdateScheduler.ensureScheduled(this)
     }
 
@@ -67,33 +67,47 @@ class MainActivity : Activity(), DotsView.Listener {
     }
 
     override fun onDestroy() {
-        activeSheet?.dismiss()
+        runCatching { activeSheet?.dismiss() }
         activeSheet = null
         bgExecutor.shutdown()
         super.onDestroy()
     }
 
     private fun setupWhiteSystemBars() {
-        window.requestFeature(Window.FEATURE_NO_TITLE)
         window.setBackgroundDrawable(ColorDrawable(Color.WHITE))
+        val decor = window.decorView
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            window.setDecorFitsSystemWindows(false)
-            window.statusBarColor = Color.TRANSPARENT
-            window.navigationBarColor = Color.TRANSPARENT
-            window.insetsController?.setSystemBarsAppearance(
-                WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or
-                    WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,
-                WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or
-                    WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
-            )
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+                @Suppress("DEPRECATION")
+                window.setDecorFitsSystemWindows(false)
+                @Suppress("DEPRECATION")
+                window.statusBarColor = Color.TRANSPARENT
+                @Suppress("DEPRECATION")
+                window.navigationBarColor = Color.TRANSPARENT
+            }
+            val lightBars = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or
+                WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
+            val applyAppearance = {
+                runCatching {
+                    (decor.windowInsetsController ?: window.insetsController)
+                        ?.setSystemBarsAppearance(lightBars, lightBars)
+                }
+            }
+            applyAppearance()
+            decor.post { applyAppearance() }
         } else {
             @Suppress("DEPRECATION")
             window.statusBarColor = Color.WHITE
             @Suppress("DEPRECATION")
             window.navigationBarColor = Color.WHITE
             @Suppress("DEPRECATION")
-            window.decorView.systemUiVisibility =
-                View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
+            var flags = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+                @Suppress("DEPRECATION")
+                flags = flags or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
+            }
+            @Suppress("DEPRECATION")
+            decor.systemUiVisibility = flags
         }
     }
 
@@ -110,7 +124,10 @@ class MainActivity : Activity(), DotsView.Listener {
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             rootLayout.setOnApplyWindowInsetsListener { v, insets ->
-                val sys = insets.getInsets(android.view.WindowInsets.Type.systemBars())
+                val sys = insets.getInsets(
+                    android.view.WindowInsets.Type.systemBars() or
+                        android.view.WindowInsets.Type.displayCutout()
+                )
                 v.setPadding(sys.left, sys.top, sys.right, sys.bottom)
                 insets
             }
@@ -198,6 +215,7 @@ class MainActivity : Activity(), DotsView.Listener {
         rootLayout.addView(navRow)
 
         setContentView(rootLayout)
+        rootLayout.requestApplyInsets()
         refreshCanvasAndLabels()
     }
 
