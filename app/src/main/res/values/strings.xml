@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Dots</string>
+    <string name="wallpaper_name">Dots — Year Countdown</string>
+    <string name="wallpaper_desc">Ultra-minimalist white background with black dots counting every day left in the year. Updates daily.</string>
+    <string name="widget_grid_label">Dots Grid</string>
+    <string name="widget_compact_label">Dots Count</string>
+</resources>
