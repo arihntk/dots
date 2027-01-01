@@ -7,7 +7,7 @@
 **Ultra-minimalist year countdown for Android.**
 Pure `#FFFFFF` background. Pure `#000000` dots. Updates every day.
 
-[![Download APK](https://img.shields.io/badge/Download-Dots--v1.0.0.apk-000000?style=flat-square)](https://github.com/arihntk/dots/releases/download/v1.0.0/Dots-v1.0.0.apk)
+[![Download APK](https://img.shields.io/badge/Download-Dots--v1.0.0.apk-000000?style=flat-square)](https://github.com/arihntk/dots/raw/main/releases/Dots-v1.0.0.apk)
 [![Android](https://img.shields.io/badge/Android-8.0%2B%20(API%2026%E2%80%9335)-ffffff?style=flat-square&labelColor=000000)](https://github.com/arihntk/dots)
 [![Kotlin](https://img.shields.io/badge/Kotlin-zero%20bloat-ffffff?style=flat-square&labelColor=000000)](https://github.com/arihntk/dots)
 [![Release Size](https://img.shields.io/badge/R8%20Release-54%20KB-ffffff?style=flat-square&labelColor=000000)](https://github.com/arihntk/dots/releases/tag/v1.0.0)
@@ -23,9 +23,9 @@ Pure `#FFFFFF` background. Pure `#000000` dots. Updates every day.
 
 ## Download
 
-Grab the ready-to-install APK directly from **[GitHub Releases](https://github.com/arihntk/dots/releases/tag/v1.0.0)**:
+Grab the ready-to-install APK directly from **[this link](https://github.com/arihntk/dots/raw/main/releases/Dots-v1.0.0.apk)** or the **[v1.0.0 release page](https://github.com/arihntk/dots/releases/tag/v1.0.0)**:
 
-- **[`Dots-v1.0.0.apk`](https://github.com/arihntk/dots/releases/download/v1.0.0/Dots-v1.0.0.apk)** (~902 KB, v2-signed debug build ready to sideload on Android 8.0–15/16)
+- **[`Dots-v1.0.0.apk`](https://github.com/arihntk/dots/raw/main/releases/Dots-v1.0.0.apk)** (~902 KB, v2-signed debug build ready to sideload on Android 8.0–15/16)
 
 To install on your phone: download the APK, open it, and allow installation from your browser/file manager if prompted.
 
